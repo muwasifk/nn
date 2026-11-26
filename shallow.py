@@ -4,10 +4,7 @@ import jax
 
 class ShallowNeuralNetwork():
     def __init__(self, phi_matrix, phi_offset, theta_matrix, theta_offset):
-        self.phi_matrix = phi_matrix
-        self.phi_offset = phi_offset
-        self.theta_matrix = theta_matrix
-        self.theta_offset = theta_offset
+        self.params = [phi_matrix, phi_offset, theta_matrix, theta_offset]
 
     def forward(self, input_layer):
         """
@@ -15,10 +12,10 @@ class ShallowNeuralNetwork():
         However, we need to split it up to do manual gradient calculations 
         """
         self.input_layer = input_layer
-        self.f = self.theta_offset + self.theta_matrix @ input_layer
+        self.f = self.params[3] + self.params[2] @ input_layer
         self.h = jax.nn.relu(self.f)
         
-        return self.phi_offset + self.phi_matrix @ self.h 
+        return self.params[1] + self.params[0] @ self.h 
 
     def gradient(self, dLdy):
         dLdphi_offset = 1 * dLdy 
@@ -29,11 +26,11 @@ class ShallowNeuralNetwork():
 
         # dL/dh_i = dL/dy_1 * dy_1/dh_i + dL/dy_2 * dy_2/dh_i + ... 
         #         = dL/dy_1 * phi_1i + dL/dy_2 * phi_2i + ... 
-        dLdh = dLdy @ self.phi_matrix
+        dLdh = dLdy @ self.params[0]
         
         dLdf = (self.f > 0) * dLdh 
         dLdtheta_offset = dLdf 
         dLdtheta_matrix = jnp.outer(dLdf, self.input_layer)
-        dLdinput_layer = dLdf @ self.theta_matrix
+        dLdinput_layer = dLdf @ self.params[2]
 
         return [dLdphi_matrix, dLdphi_offset, dLdtheta_matrix, dLdtheta_offset], dLdinput_layer 
