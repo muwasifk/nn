@@ -1,18 +1,25 @@
-import jax 
-import jax.numpy as jnp 
-
-from abc import ABC 
-
 """
-Previously, we thought of neural nets as being trained on (x_i, y_i) pairs and taking an input x and outputting y. Instead, we now think of neural nets as inputting x and outputting a distribution over y, P(y|x). We do this by changing our outputs of the neural nets to being distribution parameters (for instance mu in normal distributions). Everytime we train, we try to adjust the parameters to maximimize P(y_i|x_i). 
+Previously, we thought of neural nets as being trained on (x_i, y_i) pairs and taking an input x and outputting y. Instead, we now think of neural nets as inputting x and outputting a distribution over y, P(y|x). We do this by changing our outputs of the neural nets to being distribution parameters (for instance mu in normal distributions). Everytime we train, we try to adjust the parameters to maximize P(y_i|x_i).
 """
+
+from abc import ABC, abstractmethod
+
+import jax.numpy as jnp
+
 
 class LossFunction(ABC):
-    def compute(self, prediction, target): 
-        pass 
+    @abstractmethod
+    def compute(self, prediction, target):
+        """Return the loss as a single number."""
+
+    @abstractmethod
+    def gradient(self, prediction, target):
+        """Return dL/dprediction, with the same shape as prediction."""
+
 
 class MSE(LossFunction):
     def compute(self, prediction, target):
-        return (prediction - target) ** 2 
+        return jnp.mean((prediction - target) ** 2)
 
-
+    def gradient(self, prediction, target):
+        return 2 * (prediction - target) / prediction.size
