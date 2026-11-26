@@ -9,3 +9,12 @@ class DeepNeuralNetwork():
         for network in self.networks:
             input_layer = network.forward(input_layer)
         return input_layer
+
+    def gradient(self, dLdy):
+        param_grads = []
+        for network in reversed(self.networks):
+            network_grads, dLdy = network.gradient(dLdy)
+            param_grads.append(network_grads)
+        param_grads.reverse() 
+        
+        return param_grads, dLdy
