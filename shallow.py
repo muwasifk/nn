@@ -22,8 +22,15 @@ class ShallowNeuralNetwork():
 
     def gradient(self, dLdy):
         dLdphi_offset = 1 * dLdy 
+
+        # y_i = phi_i0 + phi_i1 h_1 + ... + phi_ij h_j + ... 
+        # dL/dphi_ij = dL/dy_i * dy_i/dphi_ij = dL/dy_i * h_j
         dLdphi_matrix = jnp.outer(dLdy, self.h)
+
+        # dL/dh_i = dL/dy_1 * dy_1/dh_i + dL/dy_2 * dy_2/dh_i + ... 
+        #         = dL/dy_1 * phi_1i + dL/dy_2 * phi_2i + ... 
         dLdh = dLdy @ self.phi_matrix
+        
         dLdf = (self.f > 0) * dLdh 
         dLdtheta_offset = dLdf 
         dLdtheta_matrix = jnp.outer(dLdf, self.input_layer)
