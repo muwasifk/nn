@@ -4,7 +4,7 @@ Previously, we thought of neural nets as being trained on (x_i, y_i) pairs and t
 
 from abc import ABC, abstractmethod
 
-import jax.numpy as jnp
+import numpy as np
 
 
 class LossFunction(ABC):
@@ -19,7 +19,7 @@ class LossFunction(ABC):
 
 class MSE(LossFunction):
     def compute(self, prediction, target):
-        return jnp.mean((prediction - target) ** 2)
+        return np.mean((prediction - target) ** 2)
 
     def gradient(self, prediction, target):
         return 2 * (prediction - target) / prediction.size
