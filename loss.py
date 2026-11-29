@@ -23,3 +23,10 @@ class MSE(LossFunction):
 
     def gradient(self, prediction, target):
         return 2 * (prediction - target) / prediction.size
+
+class LSE(LossFunction): 
+    def compute(self, prediction, target):
+        return np.sum(prediction - target)**2 
+
+    def gradient(self, prediction, target):
+        return 2 * (prediction - target) 
