@@ -6,7 +6,15 @@ def relu(x):
 
 
 class ShallowNeuralNetwork():
-    def __init__(self, phi_matrix, phi_offset, theta_matrix, theta_offset):
+    def __init__(self, n_in, n_hidden, n_out, rng=None):
+        rng = np.random.default_rng()
+
+        theta_matrix = rng.normal(0, np.sqrt(4 / (n_in + n_hidden)), size=(n_hidden, n_in))
+        theta_offset = np.zeros(n_hidden)
+        
+        phi_matrix = rng.normal(0, np.sqrt(4 / (n_hidden + n_out)), size=(n_out, n_hidden))
+        phi_offset = np.zeros(n_out)
+
         self.params = [phi_matrix, phi_offset, theta_matrix, theta_offset]
 
     def forward(self, input_layer):
