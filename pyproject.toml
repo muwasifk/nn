@@ -1,0 +1,6 @@
+[project]
+name = "nn"
+version = "0"
+
+[tool.setuptools]
+packages = ["nn"]
