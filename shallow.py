@@ -7,7 +7,8 @@ def relu(x):
 
 class ShallowNeuralNetwork():
     def __init__(self, n_in, n_hidden, n_out, rng=None):
-        rng = np.random.default_rng()
+        if rng is None:
+            rng = np.random.default_rng()
 
         theta_matrix = rng.normal(0, np.sqrt(4 / (n_in + n_hidden)), size=(n_hidden, n_in))
         theta_offset = np.zeros(n_hidden)
