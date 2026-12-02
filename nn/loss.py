@@ -30,3 +30,13 @@ class LSE(LossFunction):
 
     def gradient(self, prediction, target):
         return 2 * (prediction - target) 
+
+def plot_loss(loss_history, ax, label=None):
+    """Total loss per epoch (sum of that epoch's batch losses) on a log scale."""
+    epoch_losses = []
+    for epoch in range(len(loss_history)):
+        epoch_losses.append(sum(loss_history[epoch]))
+    ax.plot(epoch_losses, label=label)
+    ax.set_yscale("log")
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("loss")
