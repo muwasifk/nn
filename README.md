@@ -1,3 +1,10 @@
+## Shallow and Deep Neural Nets + Forward Pass
+
+![](img/forward.png)
+
+
+
+
 ## Gradients
 
 There are two ways we can compute the gradients of the loss functions with respect to the parameters of the network: hardcoded derivative functions and algorithmic differentiation (which is what libraries like JAX use for autodiff). First, let's look at the manual method. 
