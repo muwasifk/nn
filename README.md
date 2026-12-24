@@ -39,3 +39,7 @@ As a result, we now know the derivatives of the loss function with respect to al
 The idea behind algorithmic differentiation is to store the ops in a graph. Then, each op just needs to know its own derivative and after a topological sort, we can simply just walk backwards through the graph along the edges multiplying and accumulating the local derivatives as we go. A very simple, standalone implementation of this is in `grad.py`. 
 
 This was just for a shallow network. For a deep network, we can simply just apply this same idea repeatedly as we walk backwards between the shallow layers. For that, we also do need to compute $\partial L/\partial x$ to feed into the previous layers. 
+
+## Training 
+
+![](img/training.png)
