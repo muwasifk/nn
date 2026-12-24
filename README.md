@@ -2,8 +2,19 @@
 
 ![](img/forward.png)
 
+A shallow neural network (using ReLU) can basically be thought of as piecewise linear regression. For the network on the left with one input, one output, and three hidden units, the forward pass is 
 
+```math
+h_i = \text{ReLU}(\theta_{i0} + \theta_{i1} x) \qquad y = \phi_0 + \phi_1 h_1 + \phi_2 h_2 + \phi_3 h_3
+```
 
+where $\text{ReLU}(z) = \max(0, z)$. Note that the ReLU is what makes this work. Without a nonlinear activation function, we would just be adding up lines, which only gives us another line. 
+
+With enough hidden units, we get enough pieces to approximate any continuous function (on a bounded range of inputs) as closely as we want. This is the **universal approximation theorem**. 
+
+If a shallow network can already do this, why go deep? A deep neural network is just shallow networks composed together, where the output of one is the input to the next (the network on the right). This pretty much allows us to express most functions with fewer parameters. 
+
+The forward pass for a deep network is then simple: run the first shallow network, feed its output into the next one, and repeat until the end. With multiple inputs and outputs, the idea is the same, except $x$, $h$, and $y$ become vectors and the parameters become matrices. 
 
 ## Gradients
 
